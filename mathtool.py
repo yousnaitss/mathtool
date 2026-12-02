@@ -6,9 +6,10 @@ from calc import stats
 from calc import equation
 from cli import create_parser
 from calc.arrays import MIN_VALUE, MAX_VALUE, MAX_COUNT
-from calc.arrays import fill_array
+from calc.arrays import fill_array, shuffle
 from calc.sorting import METHODS
 from calc.arrays import binary_search
+from calc.selection import statistic
 
 
 def measure(name, operation, parameters):
@@ -277,6 +278,35 @@ def handle_sort(args):
 
 
 
+def handle_select(args):
+    # читаем исходный массив
+    values = read_array(args.input)
+
+    # ищем k-ю порядковую статистику
+    result = statistic(values, args.rank, args.seed)
+
+    print(f"Значение порядковой статистики: {result}")
+
+    return 0
+
+
+
+def handle_shuffle(args):
+    # читаем исходный массив
+    values = read_array(args.input)
+
+    # перемешиваем массив
+    shuffle(values, args.seed)
+
+    # выводим массив или записываем его в файл
+    write_array(values, args.output)
+
+    print("Массив перемешан")
+
+    return 0
+
+
+
 def handle_search(args):
     #получаем искомое значение
     if args.value is None:
@@ -330,6 +360,12 @@ def main():
         
         if args.command == "search":
             return handle_search(args)
+
+        if args.command == "select":
+            return handle_select(args)
+
+        if args.command == "shuffle":
+            return handle_shuffle(args)
 
         return 1
     #обработка ошибок входных данныъ

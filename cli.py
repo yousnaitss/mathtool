@@ -172,4 +172,48 @@ def create_parser():
 
 
 
+    # параметры для команды select
+    select_parser = subparsers.add_parser(
+        "select",
+        help="поиск порядковой статистики",
+        allow_abbrev=False
+    )
+    select_parser.add_argument(
+        "-k", "--rank",
+        type=int,
+        required=True,
+        help="номер порядковой статистики"
+    )
+    select_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+    select_parser.add_argument(
+        "--seed",
+        type=int,
+        help="начальное значение генератора случайных чисел"
+    )
+
+    # параметры для команды shuffle
+    shuffle_parser = subparsers.add_parser(
+        "shuffle",
+        help="перемешивание массива",
+        allow_abbrev=False
+    )
+    shuffle_parser.add_argument(
+        "-i", "--input",
+        help="файл с исходным массивом"
+    )
+    shuffle_parser.add_argument(
+    "--seed",
+        type=int,
+        help="начальное значение генератора случайных чисел"
+    )
+    shuffle_parser.add_argument(
+        "-o", "--output",
+        help="файл для сохранения перемешанного массива"
+    )
+
+
+
     return parser
