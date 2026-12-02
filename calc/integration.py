@@ -1,5 +1,8 @@
 import math
+from .equation import solve
 
+xs = solve(-1., 3., 4.)[2]
+a, b = min(xs), max(xs)
 
 MAX_STEPS = 100000
 
@@ -12,6 +15,10 @@ def f_ratio(x):
 def f_root(x):
     #вторая подынтегральная функция
     return math.sqrt(x * x + 1)
+
+def fuf(x):
+    #тестовая подынтегральная функция
+    return -x**2 + 3*x + 4
 
 #таблица доступных функций и их ограничений
 FUNCTIONS = {
@@ -28,7 +35,15 @@ FUNCTIONS = {
         -5,
         5,
         False
+    
     ),
+    "fuf": (
+        fuf,
+        "F(x) = -x^2 + 3x + 4",
+        a,
+        b,
+        True
+    )
 }
 
 

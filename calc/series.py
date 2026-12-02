@@ -16,6 +16,9 @@ def term_sqplus(n):
 def term_third(n):
     return sign(n) / (3 * n)
 
+def term_test(n):
+    return sign(n) / (n ** 3 - 12)
+
 
 FORMULAS = {
     "sqplus": (
@@ -25,6 +28,10 @@ FORMULAS = {
     "third": (
         term_third,
         "S = 1/3 - 1/6 + 1/9 - 1/12 + ..."
+    ),
+    "test": (
+        term_test, 
+        "1/(n^3-12) - 1/(n^3-12) + 1/(n^3-12) - ..."
     ),
 }
 

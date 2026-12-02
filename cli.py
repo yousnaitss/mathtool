@@ -39,7 +39,7 @@ def create_parser():
     )
     series_parser.add_argument(
         "--func",
-        choices=["sqplus", "third"],
+        choices=["sqplus", "third", "test"],
         required=True,
         help="рассчитываемый ряд"
     )
@@ -65,7 +65,7 @@ def create_parser():
     )
     integrate_parser.add_argument(
         "--func",
-        choices=["ratio", "root"],
+        choices=["ratio", "root", "fuf"],
         required=True,
         help="подынтегральная функция"
     )
