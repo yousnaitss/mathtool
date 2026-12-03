@@ -155,7 +155,7 @@ def merge_sort(values, descending=False):
         j = middle + 1
 
         while i <= middle and j <= right:
-            if not_in_order(values[j], values[i], descending):
+            if not_in_order(values[i], values[j], descending):
                 result.append(values[j])
                 j += 1
             else:
@@ -188,12 +188,12 @@ def heap_sort(values, descending=False):
             right = 2 * i + 2
 
             if left < size and not_in_order(
-                values[selected], values[left], descending
+                values[left], values[selected], descending
             ):
                 selected = left
 
             if right < size and not_in_order(
-                values[selected], values[right], descending
+                values[right], values[selected], descending
             ):
                 selected = right
 

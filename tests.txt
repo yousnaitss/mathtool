@@ -163,13 +163,9 @@ python mathtool.py search -v 43 -i sorted.txt                              Зн�
 python mathtool.py search -v 15 -i sorted.txt                              Значение 15 не найдено.
 python mathtool.py search -v 43 -i example.txt                                     ОШИБКА: массив не упорядочен по возрастанию
 
-сортировка
-python mathtool.py sort -m bubble -i example.txt
-python mathtool.py sort -m selection -i example.txt
-python mathtool.py sort -m insertion -i example.txt
-python mathtool.py sort -m counting -i example.txt
 
-поиск
+
+        ПОИСК
 Найти существующее число в отсортированном массиве
 python mathtool.py search -v 43 -i sorted.txt
 
@@ -183,44 +179,40 @@ python mathtool.py search -v 43 -i example.txt
 python mathtool.py search -i sorted.txt
 
 
-Пузырьковая сортировка по возрастанию
+
+    СОРТИРОВКИ
 python mathtool.py sort -m bubble -i example.txt
-
-Сортировка выбором по возрастанию
 python mathtool.py sort -m selection -i example.txt
-
-Сортировка вставками по возрастанию
 python mathtool.py sort -m insertion -i example.txt
-
-Сортировка подсчётом по возрастанию
 python mathtool.py sort -m counting -i example.txt
-
-cортировка по убыванию
-python mathtool.py sort -m bubble -i example.txt --order desc
-
-Сортировка с сохранением результата в файл
-python mathtool.py sort -m selection -i example.txt -o example_sorted.txt
-
-Сортировка данных, введённых вручную
-python mathtool.py sort -m insertion
-
-Сгенерировать 5 чисел с фиксированным seed
-python mathtool.py fill -c 5 --seed 42
-
-Записать сгенерированный массив в файл
-python mathtool.py fill -c 10 --seed 1 -o generated.txt
+python mathtool.py sort -m quick -i example.txt
+python mathtool.py sort -m merge -i example.txt
+python mathtool.py sort -m heap -i example.txt
 
 
 сравнение времени сортировки
 ----------------------------------------------------------------
-python mathtool.py fill -c 1000 --seed 1 -o example.txt
-Время операции sort (bubble): 0.095829 с
-Время операции sort (selection): 0.061328 с
-Время операции sort (insertion): 0.042284 с
-Время операции sort (counting): 0.000308 с
+Количество	Метод		    t1     |	     t2     |	    t3      |	Среднее
+1000		bubble		0.059821 с |	 0.057828 с |	0.062443 с  |   0.060030
+1000		selection	0.036939 с |	 0.036012 с |	0.038812 с  |	0.037254
+1000		insertion	0.027636 с |	 0.027570 с |	0.027004 с  |	0.027403
+1000		counting	0.000144 с |	 0.000124 с |	0.000125 с  |	0.000131
+1000		quick		0.001825 с |	 0.001603 с |	0.001439 с  |	0.001622
+1000		merge		0.001892 с |	 0.002422 с |	0.001889 с  |	0.002067
+1000		heap		0.003373 с |	 0.002784 с |	0.004399 с  |	0.003518
 ----------------------------------------------------------------
-python mathtool.py fill -c 10000 --seed 1 -o q.txt
-Время операции sort (bubble): 10.585073 с
-Время операции sort (selection): 5.818712 с
-Время операции sort (insertion): 4.882378 с
-Время операции sort (counting): 0.001587 с
+3000		bubble		0.585927 с |	 0.556438 с |	0.588587 с  |	0.576984
+3000		selection	0.415323 с |	 0.425321 с |	0.461033 с  |	0.433892
+3000		insertion	0.271573 с |	 0.264305 с |	0.267255 с  |	0.267711
+3000		counting	0.000342 с |	 0.000320 с |	0.000326 с  |	0.000329
+3000		quick		0.004790 с |	 0.004861 с |	0.004582 с  |	0.004744
+3000		merge		0.008138 с |	 0.007365 с |	0.006855 с  |	0.007453
+3000		heap		0.014731 с |	 0.014463 с |	0.010216 с  |	0.013137
+---------------------------- -----------------------------------
+10000		bubble		7.011444 с |	 6.824956 с |	7.121944 с  |	6.986115
+10000		selection	3.869646 с |	 3.829585 с |	3.799131 с  |	3.832787
+10000		insertion	3.048701 с |	 3.111671 с |	3.063587 с  |	3.074653
+10000		counting	0.000986 с |	 0.001013 с |	0.000998 с  |	0.000999
+10000		quick		0.018823 с |	 0.018744 с |	0.019456 с  |	0.019181
+10000		merge		0.026292 с |	 0.023311 с |	0.024972 с  |	0.024858
+10000		heap		0.040568 с |	 0.041505 с |	0.038731 с  |	0.040268
